@@ -30,3 +30,10 @@ button:disabled { opacity: .6; }
 .danger { background: #913d39; }
 [role=alert] { color: #992d21; }
 @media(max-width: 620px) { .hero { flex-wrap: wrap-reverse; } .hero img { width: 96px; } nav { gap: .8rem; } }
+
+.catalog-filter { max-width: 32rem; }
+.catalog-list li { display: grid; grid-template-columns: 3.5rem minmax(0, 1fr); justify-content: start; }
+.catalog-list a { font-weight: 700; overflow-wrap: anywhere; }
+.catalog-artist { display: block; color: #435a60; overflow-wrap: anywhere; }
+.catalog-cover { display: grid; place-items: center; width: 3.5rem; height: 3.5rem; overflow: hidden; border-radius: .4rem; background: #d9e9e5; color: #14565c; font-size: 1.5rem; }
+.catalog-cover img { width: 100%; height: 100%; object-fit: cover; }

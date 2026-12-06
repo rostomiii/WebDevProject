@@ -36,9 +36,38 @@ function SongPlaylistPicker({ songId }) {
   </section>;
 }
 
+function CoverArt({ url }) {
+  const [failedUrl, setFailedUrl] = React.useState(null);
+  return <span className="catalog-cover" aria-hidden="true">
+    {url && url !== failedUrl
+      ? <img src={url} alt="" loading="lazy" onError={() => setFailedUrl(url)} />
+      : '♪'}
+  </span>;
+}
+
 export function SongRows({ songs }) {
+  const [filter, setFilter] = React.useState('');
   if (!songs.length) return <p>No songs in the catalog yet.</p>;
-  return <ul>{songs.map(song => <li key={song._id}><Link to={'/songs/' + song._id}>{song.title}</Link><span>{song.artists.join(', ') || 'Artist unlisted'}</span></li>)}</ul>;
+
+  const query = filter.trim().toLowerCase();
+  const matches = songs.filter(song =>
+    [song.title, ...(song.artists ?? [])].some(value => value?.toLowerCase().includes(query))
+  );
+
+  return <>
+    <label className="catalog-filter">Filter catalog by title or artist
+      <input type="search" value={filter} onChange={event => setFilter(event.target.value)} />
+    </label>
+    {matches.length ? <ul className="catalog-list">{matches.map(song =>
+      <li key={song._id}>
+        <CoverArt url={song.imageUrl} />
+        <div><Link to={'/songs/' + song._id}>{song.title}</Link>
+          <span className="catalog-artist">{song.artists?.join(', ') || 'Artist unlisted'}</span>
+        </div>
+      </li>
+    )}</ul> : <div><p role="status">No songs match “{filter.trim()}”.</p>
+      <button type="button" onClick={() => setFilter('')}>Clear filter</button></div>}
+  </>;
 }
 
 export function Home({ signedIn }) {
