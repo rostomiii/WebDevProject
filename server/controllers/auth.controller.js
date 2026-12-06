@@ -35,6 +35,7 @@ const requireSignin = expressjwt({
   secret: process.env.JWT_SECRET,
   algorithms: ["HS256"],
   requestProperty: "auth",
+  isRevoked: async (_req, token) => !(await User.exists({ _id: token.payload._id })),
   getToken: (req) => {
     const value = req.headers.authorization;
     return value?.startsWith("Bearer ") ? value.slice(7) : null;

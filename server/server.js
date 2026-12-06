@@ -37,6 +37,9 @@ app.use((err, _req, res, _next) => {
   if (err.name === "UnauthorizedError") {
     return res.status(401).json({ message: "Valid Bearer token required" });
   }
+  if (err.name === "ValidationError") {
+    return res.status(400).json({ message: err.message });
+  }
   console.error(err);
   return res.status(500).json({ message: "Internal server error" });
 });
