@@ -1,0 +1,32 @@
+:root { font: 17px/1.5 "DM Sans", system-ui, sans-serif; color: #172d39; background: #fbf8ef; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+header, nav, .hero, .heading, li { display: flex; align-items: center; gap: 1rem; }
+header { justify-content: space-between; flex-wrap: wrap; background: #12303a; padding: 1rem max(5vw, calc((100vw - 1100px)/2)); }
+header a, nav button { color: #faf7ed; text-decoration: none; white-space: nowrap; }
+.brand { font-weight: 800; font-size: 1.25rem; }
+nav { flex-wrap: wrap; }
+nav .active { text-decoration: underline; text-underline-offset: .4em; color: #ffc372; }
+nav button { border: 1px solid #aac3c7; background: transparent; }
+main { margin: 2.7rem auto; width: min(90%, 1100px); }
+h1,h2 { line-height: 1.12; letter-spacing: -.035em; }
+h1 { font-size: clamp(2.2rem, 6vw, 4.8rem); margin: 0 0 .6rem; }
+h2 { font-size: 1.6rem; }
+.hero { justify-content: space-between; background: #ffd08d; border-radius: 1rem; padding: clamp(1.2rem, 5vw, 4rem); }
+.hero img { width: min(27%, 230px); border-radius: .6rem; }
+audio { max-width: 100%; margin-top: .4rem; }
+.heading, li { justify-content: space-between; }
+ul { list-style: none; padding: 0; }
+li { border-bottom: 1px solid #c9cec6; padding: .9rem 0; flex-wrap: wrap; }
+a { color: #075963; }
+.panel { max-width: 36rem; margin: 1.5rem 0; padding: 1.5rem; border-radius: .8rem; border: 1px solid #c9cec6; background: #fffdf8; }
+.panel h1 { font-size: 2.6rem; }
+form { display: grid; gap: .8rem; justify-items: start; margin: 1rem 0; }
+li form { margin: 0; }
+label { display: grid; gap: .25rem; width: 100%; font-weight: 600; }
+input,textarea,select { font: inherit; width: 100%; padding: .55rem; border: 1px solid #798c89; border-radius: .3rem; background: white; }
+button { font: inherit; cursor: pointer; border: 0; border-radius: .35rem; background: #14565c; color: white; padding: .45rem .9rem; }
+button:disabled { opacity: .6; }
+.danger { background: #913d39; }
+[role=alert] { color: #992d21; }
+@media(max-width: 620px) { .hero { flex-wrap: wrap-reverse; } .hero img { width: 96px; } nav { gap: .8rem; } }
