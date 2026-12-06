@@ -5,8 +5,24 @@ import userRoutes from "./routes/user.routes.js";
 import authRoutes from "./routes/auth.routes.js";
 import songRoutes from "./routes/songRoutes.js";
 import playlistRoutes from "./routes/playlistRoutes.js";
+import cors from "cors";
+
 
 const app = express();
+
+// Allowed frontend origins
+const allowedOrigins = (
+  process.env.FRONTEND_URL || "http://localhost:5173"
+)
+  .split(",")
+  .map((origin) => origin.trim());
+
+// Enable CORS for the React frontend
+app.use(cors({
+  origin: allowedOrigins
+}));
+
+// Parse incoming JSON requests
 app.use(express.json());
 
 
