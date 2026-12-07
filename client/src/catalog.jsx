@@ -71,8 +71,7 @@ export function SongRows({ songs }) {
 }
 
 export function Home({ signedIn }) {
-  return <><section className="hero"><div><h1>Daytime Radio</h1><p>Listen live and build your own playlists.</p>
-    <label htmlFor="stream">Live radio · Radio Paradise</label><audio id="stream" controls preload="none" src="https://stream.radioparadise.com/mp3-128" /></div>
+  return <><section className="hero"><div><h1>Daytime Radio</h1><p>Listen live and build your own playlists.</p></div>
     <img src="/team-logo.png" alt="Stack Syndicate team logo" /></section>
     <div className="heading"><h2>Song catalog</h2>{signedIn && <Link to="/songs/new">Add song</Link>}</div>
     <Load path="/songs">{songs => <SongRows songs={songs} />}</Load></>;

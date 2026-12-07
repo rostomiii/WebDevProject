@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { BrowserRouter, NavLink, Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
+import { BrowserRouter, Link, NavLink, Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
 import { api } from './api';
 import { Auth, Profile, Users } from './account';
 import { Home, NewSong, SongDetail } from './catalog';
@@ -28,13 +28,18 @@ function App() {
     setId(user._id);
   }
   const protect = page => id ? page : <Navigate to="/signin" replace />;
-  return <><header><a className="brand" href="/">Daytime Radio</a><nav aria-label="Main navigation">
+  return <><header><Link className="brand" to="/">Daytime Radio</Link><nav aria-label="Main navigation">
     <NavLink to="/" end>Home</NavLink>
     {id ? <><NavLink to="/playlists">Playlists</NavLink><NavLink to="/songs/new">Add song</NavLink>
       <NavLink to="/users">Users</NavLink><NavLink to="/profile">My Profile</NavLink>
       <button onClick={async () => { try { await api('/auth/signout', { method: 'POST' }); } catch { /* Local sign-out still clears the session. */ } finally { logout(); } }}>Sign out</button></>
       : <><NavLink to="/signup">Sign up</NavLink><NavLink to="/signin">Sign in</NavLink></>}
-    </nav></header><main>
+    </nav></header>
+    <section className="radio-bar" aria-labelledby="station-name">
+      <strong id="station-name">Live radio · Radio Paradise</strong>
+      <audio controls preload="none" aria-labelledby="station-name" src="https://stream.radioparadise.com/mp3-128" />
+    </section>
+    <main>
     {location.pathname === '/signin' && location.state?.registered && <p role="status">Account created. Sign in to create your first playlist.</p>}
     <Routes key={location.pathname}>
       <Route path="/" element={<Home signedIn={!!id} />} />
