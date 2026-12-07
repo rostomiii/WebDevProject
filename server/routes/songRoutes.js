@@ -1,14 +1,27 @@
-import authCtrl from "../controllers/auth.controller.js";
+
 import { Router } from "express";
+
+import authCtrl from "../controllers/auth.controller.js";
+
 import {
-  getSongs, getSongById, createSong, updateSong, deleteSong, searchSpotify
+  getSongs,
+  getSongById,
+  createSong,
+  updateSong,
+  deleteSong,
+  searchSpotify
 } from "../controllers/songController.js";
 
 const router = Router();
 
+// Public routes — anyone can browse songs
 router.get("/search", searchSpotify);
+router.get("/", getSongs);
+router.get("/:id", getSongById);
 
-router.route("/").get(getSongs).post(authCtrl.requireSignin, createSong);
-router.route("/:id").get(getSongById).put(authCtrl.requireSignin, updateSong).delete(authCtrl.requireSignin, deleteSong);
+// Protected routes — authentication required
+router.post("/", authCtrl.requireSignin, createSong);
+router.put("/:id", authCtrl.requireSignin, updateSong);
+router.delete("/:id", authCtrl.requireSignin, deleteSong);
 
 export default router;
