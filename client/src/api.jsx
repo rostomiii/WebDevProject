@@ -5,7 +5,10 @@ export async function api(path, { method = 'GET', body, signal } = {}) {
   const token = sessionStorage.getItem('radio.token');
   if (token) headers.Authorization = 'Bearer ' + token;
   if (body) headers['Content-Type'] = 'application/json';
-  const response = await fetch('/api' + path, { method, headers, body: JSON.stringify(body), signal });
+  const API_BASE = import.meta.env.VITE_API_URL || '';
+  const response = await fetch(API_BASE + '/api' + path, {
+    method, headers, body: JSON.stringify(body), signal
+  });
   const data = await response.json().catch(() => ({}));
   if (!response.ok) {
     if (token && response.status === 401 && path !== '/auth/signin' && token === sessionStorage.getItem('radio.token')) {
